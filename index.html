@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surya M K | Web Designer, Python Master & B.Tech IT Student</title>
+    <meta name="description" content="Portfolio of Surya M K - B.Tech IT Student at SRM MCET (CGPA 8.38), Python Masterclass Certified (Udemy), Former Software Intern at Contus Tech, Web Designer & Problem Solver.">
+    <meta name="keywords" content="Surya M K, Portfolio, SRM MCET, Contus Tech, Python Master, B.Tech IT, Web Designer, Problem Solver">
+    <meta name="author" content="Surya M K">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <!-- Custom Glowing Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Background Particle Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Ambient Sound Feedback Toggle & Theme Toggle -->
+    <div class="floating-controls">
+        <button id="sound-toggle" class="control-btn" title="Toggle UI Audio Feedback" aria-label="Toggle sound">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+        <button id="terminal-trigger-floating" class="control-btn glow-accent" title="Open Interactive CLI Terminal" aria-label="Open CLI Terminal">
+            <i class="fa-solid fa-terminal"></i>
+        </button>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="navbar-container" id="navbar">
+        <nav class="navbar">
+            <a href="#hero" class="nav-logo">
+                <img src="surya.png" alt="Surya M K" class="nav-avatar-mini" />
+                <span class="logo-bracket">&lt;</span>
+                <span class="logo-text">SURYA</span>
+                <span class="logo-dot">.</span>
+                <span class="logo-badge">MK</span>
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#about" class="nav-link"><i class="fa-solid fa-user nav-icon"></i>About</a></li>
+                <li class="nav-item"><a href="#experience" class="nav-link"><i class="fa-solid fa-briefcase nav-icon"></i>Journey</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link"><i class="fa-solid fa-code nav-icon"></i>Skills</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link"><i class="fa-solid fa-laptop-code nav-icon"></i>Projects</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link"><i class="fa-solid fa-envelope nav-icon"></i>Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="terminal-toggle" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-terminal"></i> <span>CLI</span>
+                </button>
+                <a href="#contact" class="btn btn-primary btn-sm glowing-btn">
+                    <span>Hire Me</span> <i class="fa-solid fa-paper-plane"></i>
+                </a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-status-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Open to Opportunities & Internships</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="text-gradient">SURYA M K</span>
+                    </h1>
+
+                    <div class="typing-container">
+                        <span class="typing-prefix">I am a </span>
+                        <span class="typing-text" id="typing-text"></span>
+                        <span class="typing-cursor">|</span>
+                    </div>
+
+                    <p class="hero-description">
+                        A smart, gentle, and ambitious engineer studying <strong>B.Tech Information Technology</strong> at <strong>SRM MCET</strong> with a <strong>8.38 CGPA</strong>. Certified <strong>Python Master</strong> (Udemy) & former Software Intern at <strong>Contus Tech</strong>. I build clean, high-performance web applications and solve complex technical challenges.
+                    </p>
+
+                    <div class="hero-ctas">
+                        <a href="#projects" class="btn btn-primary glowing-btn magnetic-btn">
+                            <span>Explore Projects</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline magnetic-btn">
+                            <span>Get In Touch</span>
+                            <i class="fa-solid fa-comments"></i>
+                        </a>
+                        <a href="tel:7904523099" class="btn btn-glass magnetic-btn">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call Me</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="mailto:suryamk2007@gmail.com" class="social-link" title="Email: suryamk2007@gmail.com">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                        <a href="tel:7904523099" class="social-link" title="Phone: 7904523099">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener" class="social-link" title="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="#terminal" class="social-link terminal-trigger" title="Interactive Shell">
+                            <i class="fa-solid fa-terminal"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="avatar-card-wrapper">
+                        <div class="avatar-glow-ring"></div>
+                        <div class="avatar-card glass-card">
+                            <div class="card-header-bar">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="card-title">surya_profile_v2.config</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="avatar-img-container">
+                                    <div class="avatar-img-box" id="open-photo-modal" title="Click to view full photo">
+                                        <img src="surya.png" alt="Surya M K" class="avatar-photo" />
+                                        <div class="photo-overlay"><i class="fa-solid fa-expand"></i></div>
+                                    </div>
+                                    <div class="badge-cgpa">
+                                        <i class="fa-solid fa-graduation-cap"></i> 8.38 CGPA (B.Tech IT)
+                                    </div>
+                                </div>
+                                <div class="code-snippet">
+                                    <div class="code-line"><span class="keyword">const</span> developer = {</div>
+                                    <div class="code-line indent"><span class="property">name</span>: <span class="string">'SURYA M K'</span>,</div>
+                                    <div class="code-line indent"><span class="property">degree</span>: <span class="string">'B.Tech IT @ SRM MCET'</span>,</div>
+                                    <div class="code-line indent"><span class="property">cgpa</span>: <span class="number">8.38</span>,</div>
+                                    <div class="code-line indent"><span class="property">python</span>: <span class="string">'Masterclass Certified (Udemy)'</span>,</div>
+                                    <div class="code-line indent"><span class="property">internship</span>: <span class="string">'Contus Tech'</span>,</div>
+                                    <div class="code-line indent"><span class="property">phone</span>: <span class="string">'+91 7904523099'</span>,</div>
+                                    <div class="code-line indent"><span class="property">email</span>: <span class="string">'suryamk2007@gmail.com'</span>,</div>
+                                    <div class="code-line indent"><span class="property">mindset</span>: <span class="string">'Smart, Gentle, Driven 🚀'</span></div>
+                                    <div class="code-line">};</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-1 glass-card">
+                            <i class="fa-brands fa-python text-yellow"></i>
+                            <div>
+                                <div class="badge-label">Certification</div>
+                                <div class="badge-val">Python Master</div>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-2 glass-card">
+                            <i class="fa-solid fa-building-user text-cyan"></i>
+                            <div>
+                                <div class="badge-label">Ex-Intern</div>
+                                <div class="badge-val">Contus Tech</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Counter Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" data-target="8.38" data-decimal="2">0.00</h3>
+                        <p class="stat-label">B.Tech IT CGPA (SRM MCET)</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fa-brands fa-python"></i></div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" data-target="100" data-suffix="%">0%</h3>
+                        <p class="stat-label">Python Masterclass (Udemy)</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" data-target="100" data-suffix="%">0%</h3>
+                        <p class="stat-label">Contus Tech Intern Success</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" data-target="15" data-suffix="+">0</h3>
+                        <p class="stat-label">Clean Web Applications</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">&lt;DISCOVER&gt;</span>
+                    <h2 class="section-title">About <span class="text-gradient">SURYA M K</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card glass-card main-about-card">
+                        <div class="about-icon-header">
+                            <i class="fa-solid fa-brain text-gradient"></i>
+                            <h3>Web Designer, Python Master & Problem Solver</h3>
+                        </div>
+                        <p class="about-text">
+                            I am <strong>SURYA M K</strong> — a passionate web developer and <strong>B.Tech Information Technology</strong> student at <strong>SRM MCET</strong> with a <strong>8.38 CGPA</strong>. I take pride in being a smart, gentle, and disciplined problem solver.
+                        </p>
+                        <p class="about-text">
+                            I love building clean, efficient, and user-centric web applications. I have completed the comprehensive <strong>Python Masterclass</strong> certification via Udemy, empowering me to craft elegant scripts, backend services, and algorithmic solutions.
+                        </p>
+                        <p class="about-text">
+                            My internship at <strong>Contus Tech</strong> sharpened my real-world skills in full-stack web architecture, API integration, and collaborative software engineering.
+                        </p>
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check text-cyan"></i>
+                                <span>B.Tech IT Student @ SRM MCET (8.38 CGPA)</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check text-cyan"></i>
+                                <span>Python Masterclass Certified (Udemy)</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check text-cyan"></i>
+                                <span>Software Engineering Intern @ Contus Tech</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check text-cyan"></i>
+                                <span>Smart, Gentle & Dedicated Problem Solver</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-side-cards">
+                        <div class="about-mini-card glass-card">
+                            <div class="mini-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div>
+                                <h4>Academic Degree</h4>
+                                <p class="card-subtitle">B.Tech Information Technology</p>
+                                <span class="card-tag">SRM MCET | CGPA: 8.38</span>
+                            </div>
+                        </div>
+
+                        <div class="about-mini-card glass-card">
+                            <div class="mini-card-icon"><i class="fa-brands fa-python"></i></div>
+                            <div>
+                                <h4>Python Masterclass</h4>
+                                <p class="card-subtitle">Udemy Platform Certified</p>
+                                <span class="card-tag">Python 3 & Algorithms</span>
+                            </div>
+                        </div>
+
+                        <div class="about-mini-card glass-card">
+                            <div class="mini-card-icon"><i class="fa-solid fa-building"></i></div>
+                            <div>
+                                <h4>Work Experience</h4>
+                                <p class="card-subtitle">Contus Tech</p>
+                                <span class="card-tag">Software Intern</span>
+                            </div>
+                        </div>
+
+                        <div class="about-mini-card glass-card">
+                            <div class="mini-card-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h4>Direct Contact</h4>
+                                <p class="card-subtitle">7904523099</p>
+                                <span class="card-tag">suryamk2007@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Section -->
+        <section class="experience-section" id="experience">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">&lt;JOURNEY&gt;</span>
+                    <h2 class="section-title">Education & <span class="text-gradient">Experience</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="timeline">
+                    <!-- SRM MCET B.Tech IT Education -->
+                    <div class="timeline-item left">
+                        <div class="timeline-dot">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="timeline-content glass-card hover-glow">
+                            <div class="timeline-header">
+                                <div>
+                                    <span class="timeline-type">Degree Education</span>
+                                    <h3 class="timeline-title">Bachelor of Technology in Information Technology</h3>
+                                    <h4 class="timeline-company">SRM MCET</h4>
+                                </div>
+                                <span class="timeline-date"><i class="fa-solid fa-award"></i> Current Student</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Pursuing B.Tech IT at SRM MCET with consistent top-tier academic performance and strong analytical problem-solving foundation.
+                            </p>
+                            <div class="cgpa-highlight-box glass-card">
+                                <div class="cgpa-val">8.38</div>
+                                <div class="cgpa-text">
+                                    <strong>Current CGPA</strong>
+                                    <span>Top academic performance in B.Tech IT</span>
+                                </div>
+                            </div>
+                            <ul class="timeline-list">
+                                <li><i class="fa-solid fa-angle-right"></i> Specialized in Information Technology, Software Engineering & Web Architecture.</li>
+                                <li><i class="fa-solid fa-angle-right"></i> Active participant in technical coding symposiums and smart project developments.</li>
+                            </ul>
+                            <div class="timeline-tags">
+                                <span class="tech-tag">SRM MCET</span>
+                                <span class="tech-tag">B.Tech IT</span>
+                                <span class="tech-tag">CGPA 8.38</span>
+                                <span class="tech-tag">Data Structures</span>
+                                <span class="tech-tag">Web Tech</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Python Masterclass Udemy -->
+                    <div class="timeline-item right">
+                        <div class="timeline-dot">
+                            <i class="fa-brands fa-python"></i>
+                        </div>
+                        <div class="timeline-content glass-card hover-glow">
+                            <div class="timeline-header">
+                                <div>
+                                    <span class="timeline-type">Professional Certification</span>
+                                    <h3 class="timeline-title">Python Masterclass Certification</h3>
+                                    <h4 class="timeline-company">Udemy Platform</h4>
+                                </div>
+                                <span class="timeline-date"><i class="fa-solid fa-certificate"></i> Completed</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Successfully completed comprehensive Python Masterclass covering Object-Oriented Programming, Scripting, Automation, Data Structures, and API integrations.
+                            </p>
+                            <ul class="timeline-list">
+                                <li><i class="fa-solid fa-angle-right"></i> Mastered Python syntax, functional programming, OOP design patterns, and package management.</li>
+                                <li><i class="fa-solid fa-angle-right"></i> Built automation utilities, string processors, and backend data modules.</li>
+                            </ul>
+                            <div class="timeline-tags">
+                                <span class="tech-tag">Python 3</span>
+                                <span class="tech-tag">Udemy Masterclass</span>
+                                <span class="tech-tag">OOP</span>
+                                <span class="tech-tag">Automation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contus Tech Internship -->
+                    <div class="timeline-item left">
+                        <div class="timeline-dot">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div class="timeline-content glass-card hover-glow">
+                            <div class="timeline-header">
+                                <div>
+                                    <span class="timeline-type">Industrial Internship</span>
+                                    <h3 class="timeline-title">Software Engineering Intern</h3>
+                                    <h4 class="timeline-company">Contus Tech</h4>
+                                </div>
+                                <span class="timeline-date"><i class="fa-solid fa-calendar"></i> Software Intern</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Contus Tech is a leading digital transformation firm specializing in SaaS products, real-time messaging, and enterprise solutions.
+                            </p>
+                            <ul class="timeline-list">
+                                <li><i class="fa-solid fa-angle-right"></i> Contributed to full-stack Web Application development using modern JavaScript frameworks and scalable APIs.</li>
+                                <li><i class="fa-solid fa-angle-right"></i> Worked on backend logic, clean web design implementation, and team Git workflows.</li>
+                            </ul>
+                            <div class="timeline-tags">
+                                <span class="tech-tag">Contus Tech</span>
+                                <span class="tech-tag">Web Development</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">REST APIs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section" id="skills">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">&lt;CAPABILITIES&gt;</span>
+                    <h2 class="section-title">Technical <span class="text-gradient">Skills</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Python & Core CS Card -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon yellow"><i class="fa-brands fa-python"></i></div>
+                            <h3>Python & Problem Solving</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>Python 3 (Udemy Masterclass)</span>
+                                    <span>96%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 96%;"></span></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>Algorithms & Data Logic</span>
+                                    <span>92%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 92%;"></span></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>Scripting & Automation</span>
+                                    <span>94%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 94%;"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Web Design Card -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon cyan"><i class="fa-solid fa-desktop"></i></div>
+                            <h3>Web Design & Development</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>HTML5 & Semantic Structure</span>
+                                    <span>98%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 98%;"></span></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>CSS3, Flexbox, Grid & Glass UI</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 95%;"></span></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>JavaScript (ES6+) & Modern Web APIs</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 90%;"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frameworks & Tools -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon purple"><i class="fa-solid fa-gears"></i></div>
+                            <h3>Frameworks & Developer Tools</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>React.js & Modern Frameworks</span>
+                                    <span>86%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 86%;"></span></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>Node.js & Express APIs</span>
+                                    <span>88%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 88%;"></span></div>
+                            </div>
+                            <div class="skill-bar-item">
+                                <div class="skill-info">
+                                    <span>Git, GitHub & Deployment (Vercel)</span>
+                                    <span>94%</span>
+                                </div>
+                                <div class="progress-line"><span style="width: 94%;"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Badges Cloud -->
+                <div class="tech-cloud glass-card">
+                    <span class="cloud-badge"><i class="fa-brands fa-python text-yellow"></i> Python Master</span>
+                    <span class="cloud-badge"><i class="fa-brands fa-html5 text-orange"></i> HTML5</span>
+                    <span class="cloud-badge"><i class="fa-brands fa-css3-alt text-blue"></i> CSS3</span>
+                    <span class="cloud-badge"><i class="fa-brands fa-js text-yellow"></i> JavaScript</span>
+                    <span class="cloud-badge"><i class="fa-brands fa-react text-cyan"></i> React</span>
+                    <span class="cloud-badge"><i class="fa-brands fa-node-js text-green"></i> Node.js</span>
+                    <span class="cloud-badge"><i class="fa-solid fa-graduation-cap text-purple"></i> SRM MCET B.Tech IT</span>
+                    <span class="cloud-badge"><i class="fa-solid fa-award text-yellow"></i> 8.38 CGPA</span>
+                    <span class="cloud-badge"><i class="fa-solid fa-building text-cyan"></i> Contus Tech</span>
+                    <span class="cloud-badge"><i class="fa-solid fa-bolt text-emerald"></i> Web Design</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects-section" id="projects">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">&lt;PORTFOLIO&gt;</span>
+                    <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="python">Python</button>
+                    <button class="filter-btn" data-filter="web">Web Design</button>
+                    <button class="filter-btn" data-filter="realtime">Real-Time</button>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card glass-card hover-tilt" data-category="python">
+                        <div class="project-img-wrapper">
+                            <div class="project-img-placeholder gradient-1">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <span class="project-tag">Python Master</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">PyEngine Core Toolkit</h3>
+                            <p class="project-desc">
+                                Built during the Udemy Python Masterclass — an automated suite for data parsing, file processing, and algorithmic analysis with clean CLI interface.
+                            </p>
+                            <div class="project-tech-stack">
+                                <span>Python 3</span>
+                                <span>Udemy Masterclass</span>
+                                <span>Automation</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-sm btn-outline open-modal-btn" data-project="pyengine">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                                    <i class="fa-brands fa-github"></i> Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card glass-card hover-tilt" data-category="web">
+                        <div class="project-img-wrapper">
+                            <div class="project-img-placeholder gradient-2">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span class="project-tag">SRM MCET IT</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">B.Tech IT Academic Hub</h3>
+                            <p class="project-desc">
+                                Integrated student analytics dashboard designed for SRM MCET B.Tech IT students to track academic milestones, calculate CGPA predictions (8.38 benchmark), and access course notes.
+                            </p>
+                            <div class="project-tech-stack">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>SRM MCET</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-sm btn-outline open-modal-btn" data-project="campus">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                                    <i class="fa-brands fa-github"></i> Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card glass-card hover-tilt" data-category="realtime">
+                        <div class="project-img-wrapper">
+                            <div class="project-img-placeholder gradient-3">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <span class="project-tag">Contus Tech</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">StreamChat Live Sync</h3>
+                            <p class="project-desc">
+                                Inspired by internship at Contus Tech — a real-time messaging application with WebSockets, low-latency queues, typing status, and clean glass UI.
+                            </p>
+                            <div class="project-tech-stack">
+                                <span>Node.js</span>
+                                <span>WebSockets</span>
+                                <span>MongoDB</span>
+                                <span>JS</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-sm btn-outline open-modal-btn" data-project="streamchat">
+                                    <i class="fa-solid fa-circle-info"></i> Details
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                                    <i class="fa-brands fa-github"></i> Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Terminal Playground Section -->
+        <section class="terminal-section" id="terminal">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">&lt;INTERACTIVE SHELL&gt;</span>
+                    <h2 class="section-title">Surya's <span class="text-gradient">Interactive Terminal</span></h2>
+                    <div class="section-line"></div>
+                    <p class="section-desc">Type commands below to query Surya's profile, qualifications, and contacts!</p>
+                </div>
+
+                <div class="terminal-window glass-card">
+                    <div class="terminal-bar">
+                        <div class="terminal-buttons">
+                            <span class="terminal-btn close"></span>
+                            <span class="terminal-btn minimize"></span>
+                            <span class="terminal-btn maximize"></span>
+                        </div>
+                        <div class="terminal-title">surya-mk@srm-mcet-it:~</div>
+                        <div class="terminal-status">ONLINE</div>
+                    </div>
+
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="terminal-welcome">
+                            <pre class="ascii-art">
+   _____                            __  __ _  __
+  / ____|                          |  \/  | |/ /
+ | (___  _   _ _ __ _   _  __ _    | \  / | ' / 
+  \___ \| | | | '__| | | |/ _` |   | |\/| |  <  
+  ____) | |_| | |  | |_| | (_| |   | |  | | . \ 
+ |_____/ \__,_|_|   \__, |\__,_|   |_|  |_|_|\_\
+                     __/ |                      
+                    |___/                       
+                            </pre>
+                            <p>Welcome to <strong>SURYA M K's Interactive Shell</strong> v2.5.0!</p>
+                            <p class="text-muted">Type <span class="highlight-cmd">help</span> to see commands or click chips below.</p>
+                        </div>
+
+                        <div class="terminal-chips">
+                            <button class="chip-btn" data-cmd="about">about</button>
+                            <button class="chip-btn" data-cmd="degree">degree</button>
+                            <button class="chip-btn" data-cmd="python">python</button>
+                            <button class="chip-btn" data-cmd="contus">contus</button>
+                            <button class="chip-btn" data-cmd="contact">contact</button>
+                            <button class="chip-btn" data-cmd="clear">clear</button>
+                        </div>
+
+                        <div id="terminal-output"></div>
+
+                        <div class="terminal-input-line">
+                            <span class="terminal-prompt">surya@srm-mcet:~$</span>
+                            <input type="text" id="terminal-input" placeholder="Type command (e.g., 'python', 'degree', 'contact')..." autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">&lt;CONNECT&gt;</span>
+                    <h2 class="section-title">Get In <span class="text-gradient">Touch</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info-card glass-card">
+                        <h3>Let's build something clean & extraordinary!</h3>
+                        <p>
+                            Whether you're offering a full-time software role, internship, web design project, or technical collaboration — feel free to reach out via phone or email!
+                        </p>
+
+                        <div class="contact-details">
+                            <div class="contact-detail-item">
+                                <div class="detail-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div>
+                                    <div class="detail-label">Degree & College</div>
+                                    <div class="detail-val">B.Tech IT @ SRM MCET (8.38 CGPA)</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="detail-icon"><i class="fa-brands fa-python"></i></div>
+                                <div>
+                                    <div class="detail-label">Certification</div>
+                                    <div class="detail-val">Python Masterclass (Udemy)</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <div class="detail-label">Email Address</div>
+                                    <a href="mailto:suryamk2007@gmail.com" class="detail-val link-hover">suryamk2007@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="detail-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <div class="detail-label">Phone Number</div>
+                                    <a href="tel:7904523099" class="detail-val link-hover">+91 7904523099</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-social-pills">
+                            <a href="mailto:suryamk2007@gmail.com" class="social-pill"><i class="fa-solid fa-envelope"></i> suryamk2007@gmail.com</a>
+                            <a href="tel:7904523099" class="social-pill"><i class="fa-solid fa-phone"></i> 7904523099</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card glass-card">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" required placeholder="John Doe">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" required placeholder="john@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" required placeholder="Job Opportunity / Web Design Project">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="5" required placeholder="Hi Surya, I saw your portfolio and Python certification..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary glowing-btn full-width">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        <div id="form-status" class="form-status"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#hero" class="nav-logo">
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="logo-text">SURYA</span>
+                    <span class="logo-dot">.</span>
+                    <span class="logo-badge">MK</span>
+                    <span class="logo-bracket">/&gt;</span>
+                </a>
+                <p>SURYA M K - Web Designer | Problem Solver | Python Master | B.Tech IT @ SRM MCET | Contus Tech Intern</p>
+            </div>
+            <div class="footer-links">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#experience">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                <button class="footer-thankyou-btn" onclick="alert('THANK YOU FOR VISITING MY PORTFOLIO WEBSITE! ❤️')">THANK YOU ❤️</button>
+                <p>&copy; 2026 SURYA M K — Gentle & Smart Developer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-body-content"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Profile Photo View Modal -->
+    <div class="modal" id="photo-modal">
+        <div class="modal-overlay" id="photo-modal-overlay"></div>
+        <div class="photo-modal-card glass-card">
+            <button class="modal-close" id="photo-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="photo-modal-body">
+                <div class="full-photo-wrapper">
+                    <img src="surya.png" alt="SURYA M K Full Profile Photo" class="full-surya-photo" />
+                </div>
+                <div class="photo-modal-info">
+                    <h3>SURYA M K</h3>
+                    <p class="text-cyan">B.Tech IT Student @ SRM MCET (8.38 CGPA)</p>
+                    <p class="text-muted">Web Designer | Python Master (Udemy) | Contus Tech Software Intern</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script src="js/background.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
